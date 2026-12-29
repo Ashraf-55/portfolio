@@ -17,7 +17,7 @@ export type Content = {
   lang: "ar" | "en";
   dir: "rtl" | "ltr";
   meta: { title: string; description: string };
-  other: { href: string; label: string; lang: string };
+  switchLabel: string;
   skip: string;
   nav: { about: string; projects: string; services: string; contact: string };
   hero: {
@@ -51,7 +51,7 @@ export const ar: Content = {
     title: "أشرف عبدالبصير | مطوّر واجهات",
     description: "بورتوفوليو أشرف عبدالبصير، مطوّر واجهات في Codela: مواقع ومتاجر وأنظمة إدارة عربي وإنجليزي بـ React وNext.js وTypeScript.",
   },
-  other: { href: "/en/", label: "English", lang: "en" },
+  switchLabel: "لغة الموقع",
   skip: "انتقل للمحتوى",
   nav: { about: "عني", projects: "مشاريعي", services: "خدماتي", contact: "تواصل" },
   hero: {
@@ -167,7 +167,7 @@ export const en: Content = {
     title: "Ashraf Abdel Baseer | Front-end developer",
     description: "Portfolio of Ashraf Abdel Baseer, front-end developer at Codela: Arabic and English sites, stores and management systems in React, Next.js and TypeScript.",
   },
-  other: { href: "/", label: "العربية", lang: "ar" },
+  switchLabel: "Site language",
   skip: "Skip to content",
   nav: { about: "About", projects: "Projects", services: "Services", contact: "Contact" },
   hero: {

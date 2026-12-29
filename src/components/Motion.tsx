@@ -25,7 +25,7 @@ export function Motion() {
       });
       const gap = wide ? 8.5 : 8;
       hero
-        .add(".iso", { rotateX: [54, 0], rotateZ: [-34, 0], scale: [0.82, 1], translateY: [wide ? "5.5em" : "3em", "0em"], duration: 620 }, 0)
+        .add(".iso", { rotateX: [54, 0], rotateZ: [-34, 0], scale: [0.82, 1], translateY: [wide ? "5.5em" : "4.5em", "0em"], duration: 620 }, 0)
         .add(".plane-css", { translateZ: [`${gap}em`, "0.05em"], duration: 420 }, 60)
         .add(".plane-js", { translateZ: [`${gap * 2}em`, "0.1em"], duration: 480 }, 220)
         .add(".plane-js", { "--glass": [0.72, 0], duration: 300 }, 380)

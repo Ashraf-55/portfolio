@@ -26,15 +26,14 @@ export function metadataFor(c: Content): Metadata {
   };
 }
 
-export const viewport: Viewport = { themeColor: "#1f5fd6" };
+export const viewport: Viewport = { themeColor: "#050505" };
 
 export function Shell({ c, children }: { c: Content; children: ReactNode }) {
-  const script = c.lang === "ar" ? "arabic" : "latin";
   return (
     <html lang={c.lang} dir={c.dir}>
       <head>
-        <link rel="preload" href={`/fonts/handjet-${script}.woff2`} as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="preload" href={`/fonts/alexandria-${script}.woff2`} as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/handjet-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href={`/fonts/alexandria-${c.lang === "ar" ? "arabic" : "latin"}.woff2`} as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
       <body>{children}</body>
     </html>

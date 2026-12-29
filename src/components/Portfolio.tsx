@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { EMAIL, GITHUB, type Content, type Project, type Shot } from "@/content";
 import { CopyEmail } from "./CopyEmail";
+import { LangSwitch } from "./LangSwitch";
 import { Lattice, Teeth } from "./Lattice";
 import { Motion } from "./Motion";
 import { ServiceArt } from "./ServiceArt";
@@ -86,7 +87,7 @@ function ProjectChapter({ p }: { p: Project }) {
                 key={s.title}
                 className={`frame ${s.shot.fit === "phone" ? "is-phone" : ""}`}
                 data-frame={i}
-                data-tall={s.shot.h / s.shot.w > 1 && !s.shot.fit ? (1 - 0.64 / (s.shot.h / s.shot.w)) * 100 : undefined}
+                data-tall={s.shot.h / s.shot.w > 1 && !s.shot.fit ? (1 - 0.625 / (s.shot.h / s.shot.w)) * 100 : undefined}
               >
                 <Picture s={{ ...s.shot, alt: "" }} sizes="(min-width: 1000px) 58vw, 1px" />
               </div>
@@ -119,7 +120,7 @@ export function Portfolio({ c }: { c: Content }) {
         <a href="#projects">{c.nav.projects}</a>
         <a href="#services">{c.nav.services}</a>
         <a href="#contact">{c.nav.contact}</a>
-        <a className="lang" href={c.other.href} lang={c.other.lang} hrefLang={c.other.lang}>{c.other.label}</a>
+        <LangSwitch lang={c.lang} label={c.switchLabel} />
         <i className="bar-progress" aria-hidden="true" />
       </nav>
 
@@ -211,8 +212,8 @@ export function Portfolio({ c }: { c: Content }) {
               {EMAIL.split("@")[0]}<wbr />@{EMAIL.split("@")[1]}
             </a>
             <div className="actions">
-              <a className="btn btn-ink" href={mail(c.contact.projectSubject)}>{c.contact.project}</a>
-              <a className="btn btn-ink" href={mail(c.contact.jobSubject)}>{c.contact.job}</a>
+              <a className="btn btn-sun" href={mail(c.contact.projectSubject)}>{c.contact.project}</a>
+              <a className="btn btn-sun" href={mail(c.contact.jobSubject)}>{c.contact.job}</a>
               <CopyEmail email={EMAIL} copy={c.contact.copy} copied={c.contact.copied} />
               <a className="btn btn-line" href={GITHUB} target="_blank" rel="me noopener">{c.contact.github}</a>
             </div>
