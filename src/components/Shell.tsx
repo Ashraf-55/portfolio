@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import type { Content } from "@/content";
 
-const site = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ashraf.codela.tech";
+// Vercel gives its own public address at build time; NEXT_PUBLIC_SITE_URL overrides it for a custom domain.
+const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const site = process.env.NEXT_PUBLIC_SITE_URL ?? (vercel ? `https://${vercel}` : "http://localhost:3000");
 
 export function metadataFor(c: Content): Metadata {
   const path = c.lang === "ar" ? "/" : "/en/";
