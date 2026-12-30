@@ -44,9 +44,9 @@ export function Motion() {
       animate(".shutter-r", { rotateY: [0, 97], ease: "inOutSine", autoplay: onScroll({ ...view, enter: "70% top" }) });
       animate(".recess img", { scale: [1.12, 1], ...linear, autoplay: onScroll(view) });
 
-      // Skills: each word gains weight as it is reached.
+      // Skills: each word lights up as it is reached.
       for (const li of all(".skill-words li:not(.learning)")) {
-        animate(li, { "--wght": [120, 720], ...linear, autoplay: onScroll({ target: li, enter: "95% top", leave: "55% top", sync: 0.4 }) });
+        animate(li, { opacity: [0.25, 1], ...linear, autoplay: onScroll({ target: li, enter: "95% top", leave: "75% top", sync: 0.4 }) });
       }
 
       // Ground changes: lattice triangles rise out of the next colour.
@@ -59,8 +59,9 @@ export function Motion() {
         });
       }
 
-      for (const h of all(".project-name")) {
-        animate(h, { "--wght": [100, 800], ...linear, autoplay: onScroll({ target: h, enter: "bottom top", leave: "35% top", sync: 0.4 }) });
+      // Project names are uncovered in reading direction.
+      for (const el of all(".wipe")) {
+        animate(el, { "--cover": [100, 0], ...linear, autoplay: onScroll({ target: el, enter: "95% top", leave: "62% top", sync: 0.4 }) });
       }
 
       // Projects: the pinned screen follows the text beside it.
@@ -107,8 +108,11 @@ export function Motion() {
         });
       }
 
-      // Contact: the address fills from thin dots to solid blocks.
-      animate(".email", { "--wght": [100, 850], ...linear, autoplay: onScroll({ target: ".email", enter: "bottom top", leave: "60% top", sync: 0.4 }) });
+      // Contact: the details slide into line, always whole so they can be read or tapped.
+      const from = document.documentElement.dir === "rtl" ? 1 : -1;
+      for (const row of all(".reach > div")) {
+        animate(row, { translateX: [`${from * 4}rem`, "0rem"], ease: "outQuad", autoplay: onScroll({ target: ".reach", enter: "bottom top", leave: "65% top", sync: 0.4 }) });
+      }
     });
     return () => scope.revert();
   }, []);

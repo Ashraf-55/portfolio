@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { EMAIL, GITHUB, type Content, type Project, type Shot } from "@/content";
+import { EMAIL, GITHUB, PHONE, PHONE_LINK, type Content, type Project, type Shot } from "@/content";
 import { CopyEmail } from "./CopyEmail";
 import { LangSwitch } from "./LangSwitch";
 import { Lattice, Teeth } from "./Lattice";
@@ -66,7 +66,7 @@ function ProjectChapter({ p }: { p: Project }) {
     <article id={p.id} className={`project project-${p.id}`}>
       <Teeth />
       <header className="project-head wrap">
-        <h3 className="display project-name">{p.name}</h3>
+        <h3 className="display project-name wipe">{p.name}</h3>
         <div className="project-intro">
           <p className="project-line">{p.line}</p>
           {p.link && (
@@ -208,12 +208,19 @@ export function Portfolio({ c }: { c: Content }) {
           <div className="wrap">
             <h2 className="display">{c.contact.title}</h2>
             <p className="lead">{c.contact.lead}</p>
-            <a className="email display" href={mail(c.contact.projectSubject)} dir="ltr">
-              {EMAIL.split("@")[0]}<wbr />@{EMAIL.split("@")[1]}
-            </a>
+            <dl className="reach">
+              <div>
+                <dt>{c.contact.email}</dt>
+                <dd><a href={mail(c.contact.subject)} dir="ltr">{EMAIL}</a></dd>
+              </div>
+              <div>
+                <dt>{c.contact.phone}</dt>
+                <dd><a href={PHONE_LINK} dir="ltr">{PHONE}</a></dd>
+              </div>
+            </dl>
             <div className="actions">
-              <a className="btn btn-sun" href={mail(c.contact.projectSubject)}>{c.contact.project}</a>
-              <a className="btn btn-sun" href={mail(c.contact.jobSubject)}>{c.contact.job}</a>
+              <a className="btn btn-sun" href={mail(c.contact.subject)}>{c.contact.start}</a>
+              <a className="btn btn-line" href={PHONE_LINK}>{c.contact.call}</a>
               <CopyEmail email={EMAIL} copy={c.contact.copy} copied={c.contact.copied} />
               <a className="btn btn-line" href={GITHUB} target="_blank" rel="me noopener">{c.contact.github}</a>
             </div>
